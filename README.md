@@ -4,7 +4,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Postgres](https://img.shields.io/badge/Postgres-Lakebase-336791.svg)](https://neon.com)
 
-Watch the WAL become the database. This script runs the hands-on session from the companion DevOps Daily post: it writes 1,000 rows while recording the LSN, deletes them all, then creates a branch pointed at the pre-delete LSN and shows every row intact, **in under a second, with nothing copied**.
+Watch the WAL become the database. This script runs the hands-on session from the companion DevOps Daily post, [WAL as the Source of Truth](https://devops-daily.com/posts/wal-as-the-source-of-truth-lakebase-storage-s3): it writes 1,000 rows while recording the LSN, deletes them all, then creates a branch pointed at the pre-delete LSN and shows every row intact, **in under a second, with nothing copied**.
 
 The point being demonstrated: on Lakebase Postgres the write-ahead log is the source of truth, pages are derived from it, and any LSN within your retention window is an addressable state of the whole database. Branching and point-in-time restore are pointers, not copies, so they cost the same at 10 MB and 10 TB.
 
@@ -51,7 +51,7 @@ The demo writes only to its own `lsn_demo` table and deletes the branch it creat
 
 ## 🧠 Why this works
 
-Every read in this storage engine is "give me page X **as of LSN Y**". Current state is just the newest LSN, so a branch is a pointer to an LSN with copy-on-write on top, and restore is the same pointer aimed at a rescue. The companion post walks the whole architecture: safekeepers, pageservers, S3 layers, and what the design buys you day to day. It is linked from the repo description once published.
+Every read in this storage engine is "give me page X **as of LSN Y**". Current state is just the newest LSN, so a branch is a pointer to an LSN with copy-on-write on top, and restore is the same pointer aimed at a rescue. The companion post walks the whole architecture: safekeepers, pageservers, S3 layers, and what the design buys you day to day: [WAL as the Source of Truth: What Lakebase Storage on S3 Means for You](https://devops-daily.com/posts/wal-as-the-source-of-truth-lakebase-storage-s3).
 
 ## 📄 License
 
